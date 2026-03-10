@@ -1,7 +1,9 @@
+from typing import Any
+
 from fastapi import APIRouter
 from sqlmodel import col, func, select
 
-from app.api.deps import SessionDep
+from app.api.deps import CurrentUser, SessionDep
 from app.models.product import (
     Product,
     ProductPublic,
@@ -12,7 +14,7 @@ router = APIRouter(prefix="/products", tags=["products"])
 
 @router.get("/", response_model=ProductsPublic)
 def read_products(
-    session: SessionDep, skip: int = 0, limit: int = 100
+    session: SessionDep, current_user:CurrentUser, skip: int = 0, limit: int = 100
 ) -> Any:
     count_statement = (
         select(func.count())

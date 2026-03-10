@@ -1,3 +1,5 @@
+import secrets
+
 from pydantic import (
     PostgresDsn,
     computed_field,
@@ -10,9 +12,13 @@ class Settings(BaseSettings):
         env_ignore_empty=True,
         extra="ignore",
     )
+    API_V1_STR: str = ""
+    SECRET_KEY: str = secrets.token_urlsafe(32)
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
 
     DATABASE: str = "SQLITE"
     DATABASE_URL: str = "sqlite:///./test.db"
+
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_USER: str = "postgres"
@@ -33,5 +39,9 @@ class Settings(BaseSettings):
             ))
         else:
             return self.DATABASE_URL
+    
+    FIRST_SUPERUSER: str
+
+    PASSWORD: str = "$argon2id$v=19$m=65536,t=3,p=4$NVdHVlJoQVY1bzZrSW9qcQ$TjPlgFyoGYGf1eERIEQACw"
 
 settings = Settings()
